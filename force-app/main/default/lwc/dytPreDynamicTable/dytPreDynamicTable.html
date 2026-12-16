@@ -1,0 +1,146 @@
+<template>
+  <lightning-card title={titleTable} icon-name={iconTable}>
+    <template if:true={isLoading}>
+      <div
+        class="slds-p-around_x-large slds-is-relative slds-align_absolute-center"
+        aria-busy="true"
+      >
+        <lightning-spinner
+          alternative-text="Cargando registros"
+          size="medium"
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:true={hasError}>
+      <div class="slds-p-around_small" role="alert" aria-live="assertive">
+        <div
+          class="slds-notify slds-notify_alert slds-theme_error slds-theme_alert-texture"
+        >
+          <span class="slds-assistive-text">Error</span>
+          <h2>{errorMessage}</h2>
+        </div>
+      </div>
+    </template>
+
+    <template if:false={isLoading}>
+      <template if:false={hasError}>
+        <template if:true={hasRecords}>
+          <div class="slds-p-horizontal_small slds-p-bottom_small">
+            <div
+              class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-p-around_small"
+            >
+              <p class="slds-text-title_caps slds-text-color_weak">Registros</p>
+              <p class="slds-text-body_small slds-text-color_weak">
+                {recordCountLabel}
+              </p>
+            </div>
+
+            <div class="slds-box slds-box_x-small slds-scrollable_x">
+              <lightning-datatable
+                key-field="Id"
+                data={records}
+                columns={formattedColumns}
+                hide-checkbox-column
+                draft-values={draftValues}
+                oncellchange={handleCellChange}
+                show-row-number-column
+                suppress-bottom-bar
+              ></lightning-datatable>
+            </div>
+          </div>
+        </template>
+
+        <template if:false={hasRecords}>
+          <div
+            class="slds-p-around_x-large slds-text-align_center slds-theme_shade"
+            role="status"
+          >
+            <lightning-icon
+              icon-name="utility:table"
+              size="large"
+              alternative-text=""
+            ></lightning-icon>
+            <p class="slds-text-heading_small slds-m-top_small">
+              No hay registros para mostrar.
+            </p>
+            <p
+              class="slds-text-body_small slds-text-color_weak slds-m-top_x-small"
+            >
+              Ajusta la configuración o navega a otra página.
+            </p>
+            <template if:true={canGoPrevious}>
+              <lightning-button
+                class="slds-m-top_medium"
+                label="Volver a la página anterior"
+                onclick={handlePrevious}
+              ></lightning-button>
+            </template>
+          </div>
+        </template>
+      </template>
+    </template>
+
+    <template if:false={isLoading}>
+      <template if:false={hasError}>
+        <div
+          slot="footer"
+          class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-wrap slds-p-around_small"
+          aria-busy={isSaving}
+        >
+          <div
+            class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small"
+            aria-label="Acciones de edición"
+          >
+            <template if:true={hasDrafts}>
+              <div class="slds-col">
+                <lightning-button
+                  variant="brand"
+                  label="Guardar"
+                  onclick={handleSave}
+                  disabled={isSaving}
+                ></lightning-button>
+              </div>
+              <div class="slds-col">
+                <lightning-button
+                  variant="neutral"
+                  label="Cancelar"
+                  onclick={cancelChanges}
+                  disabled={isSaving}
+                ></lightning-button>
+              </div>
+            </template>
+          </div>
+
+          <div
+            class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small"
+            aria-label="Navegación de páginas"
+          >
+            <div class="slds-col">
+              <lightning-button
+                label="Anterior"
+                onclick={handlePrevious}
+                disabled={isPreviousDisabled}
+              ></lightning-button>
+            </div>
+            <div class="slds-col slds-p-horizontal_small">
+              <span
+                class="slds-text-body_small slds-text-color_weak"
+                aria-live="polite"
+              >
+                Página {pageNumber}
+              </span>
+            </div>
+            <div class="slds-col">
+              <lightning-button
+                label="Siguiente"
+                onclick={handleNext}
+                disabled={isNextDisabled}
+              ></lightning-button>
+            </div>
+          </div>
+        </div>
+      </template>
+    </template>
+  </lightning-card>
+</template>
