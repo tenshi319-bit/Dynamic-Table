@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DYT_INF_TableConfiguration__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Configuración de Tabla Dinámica</label>
+    <referenceTo>DYT_INF_TableConfiguration__mdt</referenceTo>
+    <relationshipLabel>Configuraciones de Columna de Tabla</relationshipLabel>
+    <relationshipName>Configuraciones_de_Columna_de_Tabla</relationshipName>
+    <required>true</required>
+    <type>MetadataRelationship</type>
+    <unique>false</unique>
+</CustomField>
