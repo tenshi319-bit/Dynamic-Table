@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Aquí se configuran las columnas de cada tabla configurada en Configuración de Tabla Dinámica</description>
+    <label>Configuración de Columna de Tabla</label>
+    <pluralLabel>Configuraciones de Columna de Tabla</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

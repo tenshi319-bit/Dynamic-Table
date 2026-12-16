@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomMetadata
+  xmlns="http://soap.sforce.com/2006/04/metadata"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+>
+    <label>[Sample] Oportunidades</label>
+    <protected>false</protected>
+    <values>
+        <field>DYT_INF_ApexClassName__c</field>
+        <value xsi:nil="true" />
+    </values>
+    <values>
+        <field>DYT_INF_ExecutionMode__c</field>
+        <value xsi:type="xsd:string">Metadata</value>
+    </values>
+    <values>
+        <field>DYT_INF_Icon__c</field>
+        <value xsi:type="xsd:string">standard:opportunity</value>
+    </values>
+    <values>
+        <field>DYT_INF_ObjectApiName__c</field>
+        <value xsi:type="xsd:string">Opportunity</value>
+    </values>
+    <values>
+        <field>DYT_INF_PageSize__c</field>
+        <value xsi:type="xsd:double">10.0</value>
+    </values>
+    <values>
+        <field>DYT_INF_RelationshipField__c</field>
+        <value xsi:type="xsd:string">AccountId</value>
+    </values>
+</CustomMetadata>

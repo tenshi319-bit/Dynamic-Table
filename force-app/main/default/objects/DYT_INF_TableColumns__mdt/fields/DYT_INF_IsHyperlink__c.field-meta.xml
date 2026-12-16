@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DYT_INF_IsHyperlink__c</fullName>
+    <defaultValue>false</defaultValue>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText
+  >Se tomará el campo Id del registro para hacer la redirección</inlineHelpText>
+    <label>¿Es hipervínculo?</label>
+    <type>Checkbox</type>
+</CustomField>
